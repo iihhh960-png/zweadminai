@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRX V21 MASTER CONTROL</title>
+    <style>
+        body { background: #0d0d0d; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; padding: 20px; margin:0; }
+        .container { max-width: 900px; margin: 0 auto; }
+        
+        /* Form Style */
+        .control-panel { background: #1a1a1a; padding: 20px; border-radius: 10px; border: 1px solid #333; display: flex; gap: 10px; flex-wrap: wrap; }
+        input[type="text"] { flex: 1; padding: 12px; background: #000; border: 1px solid #333; color: #fff; border-radius: 5px; outline: none; }
+        input[type="text"]:focus { border-color: #00ffa3; }
+        
+        .btn { padding: 12px 20px; border: none; cursor: pointer; border-radius: 5px; font-weight: bold; font-size: 14px; transition: 0.2s; }
+        .btn-gen { background: #00ffa3; color: #000; box-shadow: 0 0 10px rgba(0,255,163,0.2); }
+        .btn-gen:hover { background: #00dd8c; }
+        
+        /* Key Card Style */
+        .card { background: #161616; border: 1px solid #222; margin-top: 15px; padding: 15px; border-radius: 8px; display: flex; flex-direction: column; position: relative; }
+        .row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .key-text { font-family: monospace; font-size: 20px; color: #00d1ff; letter-spacing: 1px; font-weight: bold; cursor: pointer; }
+        
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; text-transform: uppercase; }
+        .st-active { background: rgba(0, 255, 163, 0.1); color: #00ffa3; border: 1px solid #00ffa3; }
+        .st-used { background: rgba(255, 0, 85, 0.1); color: #ff0055; border: 1px solid #ff0055; }
+        
+        .device-info { background: #000; padding: 8px; border-radius: 5px; font-family: monospace; font-size: 12px; color: #aaa; border: 1px solid #333; margin-top: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .device-id { color: #fff; }
+        
+        .actions { margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px; }
+        .action-btn { text-decoration: none; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: bold; color: #000; }
+        .btn-reset { background: #ffae00; }
+        .btn-del { background: #333; color: #fff; border: 1px solid #444; }
+        .btn-del:hover { background: #ff0055; border-color: #ff0055; }
+
+        @media(min-width: 600px) {
+            .card { flex-direction: row; align-items: center; justify-content: space-between; }
+            .row-top { margin-bottom: 0; flex: 1; }
+            .device-wrapper { flex: 2; margin: 0 15px; }
+            .actions { margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3 style="color:#fff; border-left: 4px solid #00ffa3; padding-left: 10px;">ZWE ADMIN AI</h3>
+        
+        <form method="post" class="control-panel">
+            <input type="text" name="manual_device_id" placeholder="(Optional) Enter Device ID to Lock Key immediately...">
+            <button type="submit" name="gen_key" class="btn btn-gen">GENERATE KEY</button>
+        </form>
+
+        <div style="margin-top: 20px;">
+                                                <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-D073-7247'); alert('Copied!')">
+                                TRX-D073-7247                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-D073-7247" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-A0ED-97F3'); alert('Copied!')">
+                                TRX-A0ED-97F3                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_9rezv0jt0_1768093517118</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-A0ED-97F3" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-A0ED-97F3" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-3426-88F2'); alert('Copied!')">
+                                TRX-3426-88F2                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-3426-88F2" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-8672-651F'); alert('Copied!')">
+                                TRX-8672-651F                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-8672-651F" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-7226-4C06'); alert('Copied!')">
+                                TRX-7226-4C06                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_tpt9e9hvb_1768094686784</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-7226-4C06" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-7226-4C06" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-C48B-8B2A'); alert('Copied!')">
+                                TRX-C48B-8B2A                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-C48B-8B2A" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-0BE4-DDDE'); alert('Copied!')">
+                                TRX-0BE4-DDDE                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_trncf44xk_1768056923376</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-0BE4-DDDE" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-0BE4-DDDE" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-0389-B813'); alert('Copied!')">
+                                TRX-0389-B813                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_af36r6xjf_1768048962718</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-0389-B813" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-0389-B813" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-918B-D531'); alert('Copied!')">
+                                TRX-918B-D531                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-918B-D531" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-0FDD-23E3'); alert('Copied!')">
+                                TRX-0FDD-23E3                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_rtugppx48_1768085584472</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-0FDD-23E3" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-0FDD-23E3" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-1857-74C2'); alert('Copied!')">
+                                TRX-1857-74C2                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_ev18pcsat_1768060837790</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-1857-74C2" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-1857-74C2" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-D118-2AB6'); alert('Copied!')">
+                                TRX-D118-2AB6                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-D118-2AB6" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-2EFC-24FA'); alert('Copied!')">
+                                TRX-2EFC-24FA                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-2EFC-24FA" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-FD5E-DB75'); alert('Copied!')">
+                                TRX-FD5E-DB75                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_pf9uk9o08_1768074094686</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-FD5E-DB75" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-FD5E-DB75" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-3F54-5A3A'); alert('Copied!')">
+                                TRX-3F54-5A3A                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_92q814kmj_1768076594980</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-3F54-5A3A" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-3F54-5A3A" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-15FF-115F'); alert('Copied!')">
+                                TRX-15FF-115F                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-15FF-115F" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-A9D6-CC32'); alert('Copied!')">
+                                TRX-A9D6-CC32                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_rsn4rawe8_1768095660753</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-A9D6-CC32" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-A9D6-CC32" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-FE4C-C107'); alert('Copied!')">
+                                TRX-FE4C-C107                            </div>
+                            <span class="status-badge st-used">
+                                used                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div class="device-info">
+                                    <span>DEV: <span class="device-id">dev_das6njrq4_1768097688968</span></span>
+                                    <span style="font-size:9px; color:#555;">(LOCKED)</span>
+                                </div>
+                                                    </div>
+
+                        <div class="actions">
+                                                            <a href="?reset=TRX-FE4C-C107" class="action-btn btn-reset">UNLOCK DEVICE</a>
+                                                        <a href="?del=TRX-FE4C-C107" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-084D-856C'); alert('Copied!')">
+                                TRX-084D-856C                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-084D-856C" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-0475-78C2'); alert('Copied!')">
+                                TRX-0475-78C2                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-0475-78C2" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    <div class="card">
+                        <div class="row-top">
+                            <div class="key-text" onclick="navigator.clipboard.writeText('TRX-BCFE-B66A'); alert('Copied!')">
+                                TRX-BCFE-B66A                            </div>
+                            <span class="status-badge st-active">
+                                active                            </span>
+                        </div>
+
+                        <div class="device-wrapper">
+                                                            <div style="font-size:11px; color:#444; font-style:italic;">Waiting for connection...</div>
+                                                    </div>
+
+                        <div class="actions">
+                                                        <a href="?del=TRX-BCFE-B66A" class="action-btn btn-del" onclick="return confirm('Delete Key?')">DELETE</a>
+                        </div>
+                    </div>
+                                    </div>
+    </div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"d3c8ff42add0421b88e08916b7deec98","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
